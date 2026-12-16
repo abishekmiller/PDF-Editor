@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdfstudio"
+version = "1.0.0"
+description = "Desktop PDF editor: annotate, edit text, forms, OCR, redaction, PDF/A, digital signatures, encryption and conversion"
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.6",
+    "PyMuPDF>=1.24",
+    "pymupdf4llm>=0.0.17",
+    "pyHanko>=0.25",
+    "pyhanko-certvalidator>=0.26",
+    "cryptography>=42",
+    "pdf2docx>=0.5.8",
+    "openpyxl>=3.1",
+    "Pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyinstaller>=6"]
+
+[project.scripts]
+pdfstudio-cli = "pdfstudio.cli:main"
+
+[project.gui-scripts]
+pdfstudio = "pdfstudio.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["pdfstudio*"]
+
+[tool.setuptools.package-data]
+pdfstudio = ["assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PDF Studio
+Comment=Edit, annotate, sign and convert PDF files
+Exec=PDFStudio %F
+Icon=pdfstudio
+Terminal=false
+Categories=Office;Viewer;Graphics;
+MimeType=application/pdf;
